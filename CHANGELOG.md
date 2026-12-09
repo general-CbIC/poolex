@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated locked dependency versions: `telemetry` 1.4.3 and development tools (`dialyxir` 1.4.9, `ex_doc` 0.40.5). Version requirements in `mix.exs` are unchanged.
+
 ## [1.6.5] - 2026-09-25
 
 ### Fixed
