@@ -106,10 +106,21 @@ Key pool configuration (see `Poolex.poolex_option()` type):
 - Always rebase, never merge when integrating upstream changes
 - Run `mix check` before committing. After a failed run, `mix check` re-runs only the failed tools (retry mode); use `mix check --no-retry` for a full run
 
+## Updating Dependencies
+
+Poolex is a library published on Hex, so `mix.lock` is not shipped to users: lock updates only change what dev/CI runs against.
+
+- `mix hex.outdated --all` (includes transitive deps), then `mix deps.update --all`; `mix hex.audit` for retired packages
+- Keep runtime requirements in `mix.exs` loose (`telemetry ~> 1.0`, `telemetry_poller ~> 1.0`): narrowing them forces version conflicts on users without any benefit to the library. Dev-only tools may be pinned
+- Don't raise the minimum Elixir/OTP (`elixir: "~> 1.17"` in `mix.exs`, README compatibility table) as a side effect of an update
+- Verify with `mix check --no-retry` and `mix docs --warnings-as-errors`; compilation already uses `warnings_as_errors: true`
+- Record lock and toolchain updates under `[Unreleased]` → `Changed` in `CHANGELOG.md`
+
 ## Requirements
 
 - Elixir >= 1.17, Erlang/OTP >= 25
 - Use `asdf` for version management (see `.tool-versions`)
+- CI (`.github/workflows/ci-tests.yml`): the `test` job runs a matrix from the minimum supported versions (Elixir 1.17 / OTP 25) up to the latest stable; the `static-analysis` job (`mix check`: dialyzer, credo, ex_doc, hex_audit, ...) uses the exact versions from `.tool-versions`. When bumping the toolchain, add the new Elixir/OTP pair to the matrix instead of replacing old ones
 
 ## Recent Improvements & Known Issues
 

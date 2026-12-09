@@ -43,10 +43,18 @@ jobs:
     name: Static analysis
     steps:
       - uses: actions/checkout@v7
-      - name: Set mix.lock file hash
-        run: |
-          mix_hash="${{ hashFiles(format('{0}{1}', github.workspace, '/mix.lock')) }}"
-          echo "mix_hash=$mix_hash" >> $GITHUB_ENV
+      # Static analysis runs on the exact toolchain from .tool-versions,
+      # the same one used for local development.
+      - uses: erlef/setup-beam@v1
+        with:
+          version-file: .tool-versions
+          version-type: strict
+      # The PLT file names contain the OTP/Elixir versions, so both the key
+      # and the fallback are scoped to .tool-versions: a mix.lock change
+      # restores PLTs built on the same toolchain, while a toolchain bump
+      # starts from scratch instead of carrying old PLTs into the new cache.
+      # There is no wider fallback: deps/ holds only sources, which
+      # `mix deps.get` fetches quickly.
       - name: Cache PLT files and deps
         uses: actions/cache@v6
         with:
@@ -54,13 +62,8 @@ jobs:
             _build/dev/*.plt
             _build/dev/*.plt.hash
             deps/
-          key: plt-cache-${{ env.mix_hash }}
+          key: plt-${{ runner.os }}-${{ hashFiles('.tool-versions') }}-${{ hashFiles('mix.lock') }}
           restore-keys: |
-            plt-cache-
-      - name: Run dialyzer
-        uses: erlef/setup-beam@v1
-        with:
-          otp-version: "29"
-          elixir-version: "1.20"
+            plt-${{ runner.os }}-${{ hashFiles('.tool-versions') }}-
       - run: mix do deps.get + compile
       - run: mix check
