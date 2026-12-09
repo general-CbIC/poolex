@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Updated locked dependency versions: `telemetry` 1.4.3 and development tools (`dialyxir` 1.4.9, `ex_doc` 0.40.5). Version requirements in `mix.exs` are unchanged.
+- Bumped the development toolchain in `.tool-versions` to Elixir 1.20.5 / Erlang/OTP 29.1.3. The static analysis job on CI now takes its Elixir/OTP versions from `.tool-versions`.
 
 ## [1.6.5] - 2026-09-25
 

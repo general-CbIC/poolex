@@ -110,6 +110,7 @@ Key pool configuration (see `Poolex.poolex_option()` type):
 
 - Elixir >= 1.17, Erlang/OTP >= 25
 - Use `asdf` for version management (see `.tool-versions`)
+- CI (`.github/workflows/ci-tests.yml`): the `test` job runs a matrix from the minimum supported versions (Elixir 1.17 / OTP 25) up to the latest stable; the `static-analysis` job (`mix check`: dialyzer, credo, ex_doc, hex_audit, ...) uses the exact versions from `.tool-versions`. When bumping the toolchain, add the new Elixir/OTP pair to the matrix instead of replacing old ones
 
 ## Recent Improvements & Known Issues
 
